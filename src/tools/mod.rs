@@ -44,6 +44,7 @@ mod ellipse;
 mod highlight;
 mod image;
 mod line;
+mod magnifier;
 mod marker;
 mod pixelate;
 mod pointer;
@@ -264,6 +265,18 @@ pub trait Drawable: DrawableClone + Debug + AsAny {
     }
     fn draw(&self, canvas: &mut Canvas<OpenGl>, font: FontId, bounds: (Vec2D, Vec2D))
     -> Result<()>;
+    /// Draws in stack order for drawables that need the unannotated image,
+    /// like the magnifier. By default the same as `draw`.
+    fn draw_with_background(
+        &self,
+        canvas: &mut Canvas<OpenGl>,
+        background_image_id: femtovg::ImageId,
+        font: FontId,
+        bounds: (Vec2D, Vec2D),
+    ) -> Result<()> {
+        let _ = background_image_id;
+        self.draw(canvas, font, bounds)
+    }
     fn handle_undo(&mut self) {}
     fn handle_redo(&mut self) {}
     fn get_rendering_mode(&self) -> RenderingMode {
@@ -491,6 +504,7 @@ pub use ellipse::EllipseTool;
 pub use highlight::{HighlightTool, Highlighters};
 pub use image::{ImagePlacement, ImageTool};
 pub use line::LineTool;
+pub use magnifier::MagnifierTool;
 pub use pixelate::PixelateTool;
 pub use pointer::PointerTool;
 pub use rectangle::RectangleTool;
@@ -528,6 +542,7 @@ pub enum Tools {
     BlockHighlighter,
     HighlightSpotlight,
     Lensblur,
+    Magnifier,
     Image,
 }
 
@@ -560,6 +575,7 @@ impl fmt::Display for Tools {
             Tools::Lensblur => "Lensblur",
             Tools::BlockHighlighter => "Block Highlighter",
             Tools::HighlightSpotlight => "Spotlight",
+            Tools::Magnifier => "Magnifier",
             Tools::Image => "Image",
         };
         write!(f, "{}", name)
@@ -570,7 +586,7 @@ impl fmt::Display for Tools {
 pub struct ParseCommandError;
 
 /// The names of the tools in the config, the keybinds and on the command line.
-const TOOL_NAMES: [(&str, Tools); 20] = [
+const TOOL_NAMES: [(&str, Tools); 21] = [
     ("pointer", Tools::Pointer),
     ("crop", Tools::Crop),
     ("pen", Tools::Pen),
@@ -590,6 +606,7 @@ const TOOL_NAMES: [(&str, Tools); 20] = [
     ("highlight", Tools::BlockHighlighter),
     ("spotlight", Tools::HighlightSpotlight),
     ("lensblur", Tools::Lensblur),
+    ("magnifier", Tools::Magnifier),
     ("image", Tools::Image),
 ];
 
@@ -694,6 +711,10 @@ impl ToolsManager {
                 Highlighters::Spotlight,
             ))),
         );
+        tools.insert(
+            Tools::Magnifier,
+            Rc::new(RefCell::new(MagnifierTool::default())),
+        );
         tools.insert(Tools::Image, Rc::new(RefCell::new(ImageTool::default())));
 
         let crop_tool = shared_crop_tool();
@@ -765,6 +786,7 @@ impl FromVariant for Tools {
             v if v == Tools::BlockHighlighter as u32 => Some(Tools::BlockHighlighter),
             v if v == Tools::HighlightSpotlight as u32 => Some(Tools::HighlightSpotlight),
             v if v == Tools::Lensblur as u32 => Some(Tools::Lensblur),
+            v if v == Tools::Magnifier as u32 => Some(Tools::Magnifier),
             v if v == Tools::Image as u32 => Some(Tools::Image),
             _ => None,
         })
@@ -793,6 +815,7 @@ impl From<command_line::Tools> for Tools {
             command_line::Tools::Highlight => Self::BlockHighlighter,
             command_line::Tools::Spotlight => Self::HighlightSpotlight,
             command_line::Tools::Lensblur => Self::Lensblur,
+            command_line::Tools::Magnifier => Self::Magnifier,
             command_line::Tools::Image => Self::Image,
         }
     }

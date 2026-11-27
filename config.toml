@@ -164,6 +164,14 @@ medium = 8
 large = 16
 fill = true
 
+# zoom factor of the lens (at least 1)
+# fill draws a rectangle instead of an ellipse
+[style.magnifier]
+small = 2
+medium = 3
+large = 4
+fill = false
+
 [style.lensblur]
 small = 4
 medium = 8
@@ -251,6 +259,7 @@ fill = true
 "g" = "highlight"
 "s" = "spotlight"
 "<Shift>u" = "lensblur"
+"l" = "magnifier"
 "o" = "image"
 
 "<Control>s" = "save-to-file"

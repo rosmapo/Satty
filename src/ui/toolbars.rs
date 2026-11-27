@@ -453,6 +453,12 @@ impl SimpleComponent for ToolsToolbar {
                 },
             ],
             vec![GroupableTool {
+                tool: Tools::Magnifier,
+                icon_name: "zoom-in-regular".into(),
+                tooltip: None,
+                shortcut: None,
+            }],
+            vec![GroupableTool {
                 tool: Tools::Image,
                 icon_name: "image-regular".into(),
                 tooltip: None,

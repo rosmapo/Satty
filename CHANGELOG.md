@@ -15,6 +15,8 @@ Please add link(s) to PR(s) as [#N] to the end of each entry, and add a link tar
 
 ### Added
 
+- Magnifier tool (<kbd>l</kbd>): drag the area to enlarge, the lens with the enlarged area is placed next to it. The size is the zoom factor (2/3/4 by default), fill draws a rectangle instead of an ellipse. The lens and the enlarged area can be moved, and the lens resized, with the pointer tool.
+
 ### Changed
 
 ### Fixed

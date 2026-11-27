@@ -420,6 +420,7 @@ impl ShortcutRegistry {
         registry.add_key_binding("<Shift>x", SC::SelectTool(Tools::Blackout));
         registry.add_key_binding("u", SC::SelectTool(Tools::Blur));
         registry.add_key_binding("<Shift>u", SC::SelectTool(Tools::Lensblur));
+        registry.add_key_binding("l", SC::SelectTool(Tools::Magnifier));
         registry.add_key_binding("g", SC::SelectTool(Tools::BlockHighlighter));
         registry.add_key_binding("s", SC::SelectTool(Tools::HighlightSpotlight));
         registry.add_key_binding("o", SC::SelectTool(Tools::Image));

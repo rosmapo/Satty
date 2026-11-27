@@ -134,6 +134,7 @@ The size means:
 - text, marker: font size (at least 4), by default 36/54/96
 - pixelate, fringe-pixelate: block size (at least 2), by default 4/8/16
 - blur, lensblur: blur strength (at least 1), by default 4/8/16
+- magnifier: zoom factor (at least 1), by default 2/3/4
 - highlight block, spotlight: opacity in percent (block at least 20, spotlight at least 25), by default 40/60/80 <sup>experimental</sup>
 
 Blur, highlight block and blackout are filled by default, i.e. drawn as rectangle instead of ellipse. <sup>experimental</sup>
@@ -247,6 +248,7 @@ Default shortcuts:
 - <kbd>g</kbd>: Block Highlight tool
 - <kbd>s</kbd>: Spotlight tool <sup>0.23.0</sup>
 - <kbd>Shift+U</kbd>: Lensblur tool <sup>0.23.0</sup>
+- <kbd>L</kbd>: Magnifier tool <sup>NEXTRELEASE</sup>
 - <kbd>o</kbd>: Image tool <sup>0.23.0</sup>
 
 #### Overwriting Keybindings <sup>0.23.0</sup>

@@ -950,10 +950,10 @@ impl FemtoVgAreaMut {
                 && let Some(preview) = self.active_tool.borrow().get_drawable()
             {
                 // draw the active tool preview in the original z position
-                preview.draw(canvas, font, bounds)?;
+                preview.draw_with_background(canvas, background_image_id, font, bounds)?;
                 draw_active_tool = false;
             } else {
-                d.draw(canvas, font, bounds)?;
+                d.draw_with_background(canvas, background_image_id, font, bounds)?;
             }
         }
 
@@ -965,7 +965,7 @@ impl FemtoVgAreaMut {
                 RenderingMode::Default | RenderingMode::Crop
             )
         {
-            preview.draw(canvas, font, bounds)?;
+            preview.draw_with_background(canvas, background_image_id, font, bounds)?;
         }
 
         // if not onscreen, flush and return early as the rest is not for export

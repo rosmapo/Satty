@@ -320,6 +320,7 @@ pub enum Tools {
     Highlight,
     Spotlight,
     Lensblur,
+    Magnifier,
     Image,
 }
 
@@ -364,6 +365,7 @@ impl std::fmt::Display for Tools {
             Highlight => "highlight",
             Spotlight => "spotlight",
             Lensblur => "lensblur",
+            Magnifier => "magnifier",
             Image => "image",
         };
         f.write_str(s)

@@ -1406,7 +1406,7 @@ impl SketchBoard {
                         widget: widget_ref,
                     }));
 
-                if target_tool == Tools::Crop {
+                if matches!(target_tool, Tools::Crop | Tools::Magnifier) {
                     self.active_tool
                         .borrow_mut()
                         .set_image_size(self.image_bounds.1);
@@ -2369,7 +2369,7 @@ impl Component for SketchBoard {
         }));
         tool.set_sender(sender.input_sender().clone());
 
-        if tool.get_tool_type() == Tools::Crop {
+        if matches!(tool.get_tool_type(), Tools::Crop | Tools::Magnifier) {
             tool.set_image_size(image_bounds.1);
         }
 

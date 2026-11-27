@@ -929,6 +929,8 @@ fn builtin_size_presets(tool: Tools) -> Option<[f32; 3]> {
         Tools::Text | Tools::Marker => Some([36.0, 54.0, 96.0]),
         Tools::Pixelate | Tools::FringePixelate => Some([4.0, 8.0, 16.0]),
         Tools::Blur | Tools::Lensblur => Some([4.0, 8.0, 16.0]),
+        // zoom factor
+        Tools::Magnifier => Some([2.0, 3.0, 4.0]),
         Tools::BlockHighlighter | Tools::HighlightSpotlight => Some([40.0, 60.0, 80.0]),
         _ => None,
     }
